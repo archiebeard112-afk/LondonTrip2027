@@ -353,6 +353,8 @@ button.blink { border: 0; cursor: pointer; font-family: inherit; }
 }
 .info p { margin: 0; }
 .info p + p { margin-top: 8px; }
+.info.route ol { margin: 0; padding-left: 22px; }
+.info.route li + li { margin-top: 6px; }
 .info .lbl { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--k); }
 
 .tick {
@@ -775,7 +777,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
           places: [{ q: 'Chinatown, London' }],
           info: ['London’s Chinatown grew up around Gerrard Street in the 1950s and 60s, after an earlier community near the docks in Limehouse. Soho around it has been the city’s nightlife and music quarter for over a century.'] },
         { time: '3:00 PM', kind: 'sight', title: 'Hyde Park', note: 'Walk Rotten Row and the park. In bad weather, try the National Portrait Gallery instead (free).', tags: ['Optional'],
-          go: ['tube', 'Piccadilly line from Leicester Square to Hyde Park Corner, 4 stops'],
+          go: ['tube', 'Piccadilly line from Leicester Square to Hyde Park Corner, 3 stops'],
           places: [{ l: 'Hyde Park', q: 'Hyde Park Corner, London' }, { l: 'Portrait Gallery', q: 'National Portrait Gallery, London' }],
           info: ['Henry VIII took the land as a royal hunting ground in 1536. Rotten Row, the sandy riding track, is thought to come from “Route du Roi”, and in 1690 it became the first road in Britain lit at night.',
                  'Speakers’ Corner, in the northeast corner, has hosted public speeches since the 1800s.'] },
@@ -846,7 +848,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
           info: ['The Blackfriar was built in 1875 on the site of a Dominican friary and later decorated with marble and bronze friezes of jolly monks. The poet John Betjeman led the campaign that saved it from demolition in the 1960s.',
                  'Ye Olde Cheshire Cheese, 10 minutes west on Fleet Street, was rebuilt in 1667 after the Great Fire and was a haunt of Samuel Johnson and Dickens.'] },
         { time: '12:45 PM', kind: 'food', title: 'Leadenhall Market lunch', note: 'Pub lunch at The Lamb Tavern inside, or pie and mash.',
-          go: ['tube', 'Central line from St Paul’s to Bank, 1 stop'],
+          go: ['tube', 'District or Circle line from Blackfriars to Monument, 3 stops, then 5 min on foot'],
           places: [{ q: 'Leadenhall Market, London' }],
           info: ['There’s been a market here since the 1300s, on the site of Roman London’s forum. The ornate roof was designed in 1881 by Horace Jones, who also designed Tower Bridge.',
                  'It played Diagon Alley in Harry Potter and the Philosopher’s Stone.'] },
@@ -905,6 +907,264 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
                  'BA bag drop closes 60 minutes before departure, so be at Terminal 5 by about 10:30 at the latest.'] }
       ] }
   ];
+
+  // Step-by-step routes, keyed by stop title. Shown under "Step by step" on each stop, closed until tapped.
+  // From the hotel: Leicester Square station is reached via Cranbourn Street (Exit 4 is the Cranbourn Street exit).
+  var ROUTES = {
+    'Check in at the hotel': [
+      'After bags, walk through customs (green “Nothing to declare” channel) into the arrivals hall.',
+      'Follow the signs for Trains and the red-and-blue Underground roundel. Take the lift or escalator down to the station under the terminal.',
+      'Use the Underground gates, not the purple Heathrow Express or Elizabeth line ones. Each of you taps your own contactless card or phone on the yellow reader.',
+      'Board any Piccadilly line train. Terminal 5 is the end of the line, so every train goes the right way (eastbound, towards Cockfosters).',
+      'Ride about 50 minutes, 20 stops. Leicester Square comes right after Piccadilly Circus. Stay on through Hammersmith, Earl’s Court and South Kensington.',
+      'At Leicester Square, follow Way out up the long escalators. At the top, follow the signs for Exits 3 and 4 and take Exit 4, Cranbourn Street. It’s about 30 steps up to the street, so carry the bags.',
+      'At street level, walk along Cranbourn Street away from Charing Cross Road, about 2 minutes, to the junction where it meets St Martin’s Lane, Long Acre and Garrick Street.',
+      'Turn right onto St Martin’s Lane, heading south towards Trafalgar Square. The hotel is at No. 110, about a minute along, a few doors from the Duke of York’s Theatre. Look for the hub by Premier Inn sign.'
+    ],
+    'Seven Dials and Covent Garden': [
+      'Out of the hotel, head north up St Martin’s Lane (away from Trafalgar Square) to the big junction with Cranbourn Street and Long Acre, about 1 minute.',
+      'Go straight over into Upper St Martin’s Lane (Dishoom is along here) and keep going about 2 minutes.',
+      'You reach Seven Dials: a small roundabout with a tall pillar where seven streets meet. Seven Dials Market is on Earlham Street, one of the streets off the pillar; look for its sign.',
+      'For the piazza afterwards: take Earlham Street east to Neal Street, the pedestrian shopping street, and turn right down it.',
+      'At the bottom, cross Long Acre by Covent Garden station and go straight on down James Street. The covered market building of the piazza is right ahead, with street performers on the west side by St Paul’s Church.'
+    ],
+    'Dinner at Mr Fogg’s Tavern': [
+      'From the piazza, leave by the northwest corner along King Street (with St Paul’s Church on your left).',
+      'Cross Garrick Street and go straight on into New Row, a narrow lane of small shops.',
+      'New Row comes out on St Martin’s Lane. Mr Fogg’s Tavern is at No. 58, a few doors from the end of New Row; look for the Victorian frontage.',
+      'From the hotel instead, it’s about 2 minutes along St Martin’s Lane to where New Row joins it.'
+    ],
+    'Pint at The Harp': [
+      'Walk south down St Martin’s Lane towards Trafalgar Square.',
+      'Pass the London Coliseum, the big theatre with a globe on its roof.',
+      'Just after it, turn left into Chandos Place.',
+      'The Harp is about a minute along: a narrow pub with a stained-glass front and hanging baskets.'
+    ],
+    'Buckingham Palace': [
+      'Out of the hotel, walk south down St Martin’s Lane, past the London Coliseum. St Martin-in-the-Fields church is on your left at the bottom.',
+      'Cross into Trafalgar Square, with Nelson’s Column in the middle.',
+      'Head to the far left (southwest) corner and walk through Admiralty Arch, the big triple stone arch.',
+      'You are now on The Mall, the long straight red road. Walk its whole length, about 15 minutes, with St James’s Park on your left.',
+      'The palace is at the end, behind the gold-topped Victoria Memorial. Go to the railings in front of the palace, or the memorial steps for a higher view.'
+    ],
+    'Big Ben and Westminster Bridge': [
+      'Stand with your back to the palace. Take the road on the right-hand side of St James’s Park: Birdcage Walk.',
+      'Walk straight along it about 10 minutes, with Wellington Barracks and its parade ground on your right.',
+      'It becomes Great George Street and opens into Parliament Square, with the clock tower ahead on your left.',
+      'Cross towards the clock tower and keep it on your right as you walk onto Westminster Bridge.',
+      'The best photos are from about halfway across, looking back at the tower and Parliament.'
+    ],
+    'Sunday roast at the Lamb & Flag': [
+      'Walk back off the bridge to Parliament Square and turn right up Whitehall, the wide road heading north.',
+      'Pass the Cenotaph in the middle of the road, the Downing Street gates on your left, then the mounted guards at Horse Guards, also on your left.',
+      'Whitehall ends at Trafalgar Square. Keep right, past St Martin-in-the-Fields church, and go up St Martin’s Lane past the hotel.',
+      'At the top junction, bear right into Garrick Street.',
+      'About a minute along, turn left into Rose Street, a narrow alley. The Lamb & Flag is on the corner at the end.'
+    ],
+    'National Gallery': [
+      'Walk back along Garrick Street to the junction and turn left down St Martin’s Lane.',
+      'Follow it south, about 5 minutes, to Trafalgar Square.',
+      'The National Gallery is the long building with columns and a dome along the top of the square. The main entrance is up the steps facing Nelson’s Column.'
+    ],
+    'South Bank and the London Eye': [
+      'From the gallery steps, cross Trafalgar Square to the bottom-left corner where the Strand starts (by South Africa House).',
+      'Walk along the Strand past Charing Cross station, the one with a tall stone cross in its forecourt.',
+      'Just after the station, turn right down Villiers Street, the sloping pedestrian street beside it.',
+      'Near the bottom, by Embankment station, follow the signs up the stairs onto the footbridge (the Golden Jubilee Bridges).',
+      'Cross the river. On the far side, go down the steps and turn right along the river path. The London Eye is about 2 minutes away.'
+    ],
+    'Dinner at Dishoom Covent Garden': [
+      'Walk back along the river to the footbridge you crossed, go up the steps and cross back over.',
+      'Come down the stairs onto Villiers Street and walk up it to the Strand. Turn left.',
+      'At Trafalgar Square, turn right up St Martin’s Lane, past the hotel, to the top junction.',
+      'Go straight over into Upper St Martin’s Lane. Dishoom is about a minute along, at No. 12.'
+    ],
+    'Tower of London': [
+      'Walk south down St Martin’s Lane to Trafalgar Square, then left along the Strand to Charing Cross station.',
+      'Turn right down Villiers Street to Embankment station at the bottom, about 10 minutes in all.',
+      'Tap in and follow the signs for the District and Circle lines, Eastbound. Either line works.',
+      'Ride 6 stops: Temple, Blackfriars, Mansion House, Cannon Street, Monument, then get off at Tower Hill.',
+      'Leave the station; the Tower is right across the road. Follow the brown signs down the slope to the entrance by the river.'
+    ],
+    'Borough Market lunch': [
+      'Leave the Tower by the riverside exit and turn left along the river towards Tower Bridge.',
+      'Climb the steps up onto the bridge and walk across to the south side.',
+      'On the far side, take the steps down on the right to the riverside path.',
+      'Walk west along the river, past the grey warship HMS Belfast and the arched glass roof of Hay’s Galleria.',
+      'When you reach London Bridge, go up the steps to the road and turn left, away from the river, down Borough High Street.',
+      'Borough Market is about 2 minutes along on your right, under the railway bridges beside Southwark Cathedral.'
+    ],
+    'Pint at The George': [
+      'Come out of the market onto Borough High Street and turn right (away from the river).',
+      'Cross to the other side and walk about 3 minutes.',
+      'The George is through an archway on the left into a cobbled yard. Look for the black-and-white galleried building.'
+    ],
+    'Shakespeare’s Globe and Tate Modern': [
+      'Walk back up Borough High Street towards the river and through Borough Market to Southwark Cathedral.',
+      'Pass the cathedral to the river. You’ll see the Golden Hinde, a replica Tudor galleon, in its little dock.',
+      'Follow Clink Street, a narrow cobbled lane, past the Clink Prison museum.',
+      'Keep along the river path (Bankside), past the Anchor pub and under Southwark Bridge.',
+      'The Globe is the round white timber-framed building on your left. Tate Modern is just beyond it, the brick building with the tall chimney.'
+    ],
+    'Dinner at Café Murano': [
+      'By Tube: walk west along the river path from Tate Modern, about 5 minutes, to the Blackfriars station entrance on the riverside at Blackfriars Bridge.',
+      'Take the District or Circle line, Westbound, 2 stops: Temple, then get off at Embankment.',
+      'Go up Villiers Street to the Strand and turn right. Walk about 5 minutes and turn left up Southampton Street.',
+      'Turn right into Tavistock Street. Café Murano is a short way along; tap Directions for the door.',
+      'On foot instead (30 min): follow the river west to Waterloo Bridge, climb the steps, cross the bridge and carry straight on up Wellington Street. Tavistock Street crosses it after about 3 minutes.'
+    ],
+    'Westminster Abbey': [
+      'Walk south down St Martin’s Lane into Trafalgar Square.',
+      'Cross to the bottom of the square and take Whitehall, the wide road heading south past the statue of Charles I on horseback.',
+      'Walk straight down about 10 minutes, past Horse Guards on your right, the Banqueting House on your left, the Downing Street gates on your right and the Cenotaph.',
+      'At Parliament Square, cross to the far side. The Abbey is the big Gothic church with two towers. The visitor entrance is the North Door, facing the square.'
+    ],
+    'Horse Guards and the Household Cavalry Museum': [
+      'Walk back across Parliament Square and up Whitehall.',
+      'After about 10 minutes, Horse Guards is on your left: look for the two mounted troopers in their sentry boxes.',
+      'Go through the archway. The museum is signed in the courtyard, with the stables behind glass.'
+    ],
+    'Pint at The Clarence': [
+      'Come back out to Whitehall, cross the road and turn left (north, towards Trafalgar Square).',
+      'The Clarence is about 2 minutes along, on the corner of Great Scotland Yard.'
+    ],
+    'Chinatown lunch': [
+      'Walk north up Whitehall to Trafalgar Square.',
+      'Go up the right-hand side of the National Gallery into Charing Cross Road.',
+      'After about 3 minutes, turn left into Irving Street, which leads into Leicester Square.',
+      'Cross the square to its top-left (northwest) corner and turn right along Wardour Street.',
+      'The red Chinatown gate is on Wardour Street; go through it into Gerrard Street, the lane hung with lanterns.'
+    ],
+    'Hyde Park': [
+      'Walk east along Gerrard Street or Lisle Street to Charing Cross Road and Leicester Square station, about 3 minutes.',
+      'Follow the signs for the Piccadilly line, Westbound (towards Heathrow, Uxbridge or Rayners Lane). Any train works.',
+      'Ride 3 stops: Piccadilly Circus, Green Park, then get off at Hyde Park Corner.',
+      'Follow Way out signs for Hyde Park. You come up near Wellington Arch and Apsley House.',
+      'Go through the stone gates (the Hyde Park Screen) into the park. Rotten Row is the wide sandy riding track heading west along the south side.'
+    ],
+    'Dinner at Flat Iron': [
+      'Walk back to Hyde Park Corner station.',
+      'Take the Piccadilly line, Eastbound (towards Cockfosters), 3 stops: Green Park, Piccadilly Circus, then get off at Leicester Square.',
+      'Take Exit 4, Cranbourn Street, and walk along Cranbourn Street to the junction at the end.',
+      'Go straight across into Garrick Street and walk to its end, then carry straight on into Bedford Street.',
+      'Take the first left, Henrietta Street. Flat Iron is a short way along, before the piazza.'
+    ],
+    'British Museum': [
+      'Head north up St Martin’s Lane, straight over the junction into Upper St Martin’s Lane, and on to Seven Dials, the pillar where seven streets meet.',
+      'Keep heading north (Monmouth Street) to Shaftesbury Avenue and cross it.',
+      'Continue north to New Oxford Street and cross it.',
+      'Museum Street is opposite. Walk up it to Great Russell Street; the museum’s main gates and columned front are just to your left.',
+      'By Tube instead: Northern line from Leicester Square, Northbound, 1 stop to Tottenham Court Road, then 7 minutes’ walk.'
+    ],
+    'Soup dumplings at Din Tai Fung': [
+      'Walk back down Museum Street, cross New Oxford Street and Shaftesbury Avenue, and head for Seven Dials.',
+      'From Seven Dials, take Earlham Street east and turn right down Neal Street.',
+      'Cross Long Acre by Covent Garden station and go down James Street into the piazza.',
+      'Din Tai Fung is on Henrietta Street, which leaves the piazza at its bottom-left (southwest) corner.'
+    ],
+    'Rest at the hotel': [
+      'Walk west along Henrietta Street to Bedford Street and turn right.',
+      'Go up Bedford Street to the junction with King Street and Garrick Street, and turn left into New Row.',
+      'New Row comes out on St Martin’s Lane. The hotel is a short walk along it, near the Duke of York’s Theatre.'
+    ],
+    'Pre-theatre dinner at Rules': [
+      'Walk south down St Martin’s Lane and turn left into Chandos Place, just past the London Coliseum.',
+      'Follow Chandos Place to Bedford Street and cross straight over into Maiden Lane.',
+      'Rules is about halfway along Maiden Lane. Look for its red-and-gold frontage.'
+    ],
+    'Rowan Live': [
+      'Leave Rules by 7:05. Continue east along Maiden Lane and turn left up Southampton Street into the piazza.',
+      'Cross the piazza to its top-right (northeast) corner by the Royal Opera House and take Russell Street east.',
+      'At Drury Lane, turn left and walk north about 5 minutes.',
+      'The Gillian Lynne Theatre is at No. 166, near the corner of Parker Street.'
+    ],
+    'V&A or the Natural History Museum': [
+      'Walk up St Martin’s Lane to the junction and turn left along Cranbourn Street to Leicester Square station.',
+      'Follow the signs for the Piccadilly line, Westbound (towards Heathrow, Uxbridge or Rayners Lane). Any train works.',
+      'Ride 5 stops: Piccadilly Circus, Green Park, Hyde Park Corner, Knightsbridge, then get off at South Kensington.',
+      'Follow the Museums signs into the long pedestrian tunnel. There are exits for the V&A and for the Natural History Museum along it.'
+    ],
+    'Harrods Food Halls': [
+      'From the V&A’s front on Cromwell Road, turn right (east).',
+      'Pass Brompton Oratory, the big domed church; the road becomes Brompton Road.',
+      'Keep going about 10 minutes. Harrods is the huge terracotta building on your right. The Food Halls are on the ground floor.'
+    ],
+    'Pint at The Grenadier': [
+      'From Harrods, continue along Brompton Road to Knightsbridge station.',
+      'Carry on along Knightsbridge towards Hyde Park Corner, with Hyde Park across the road on your left.',
+      'Turn right into Wilton Place, then left into Wilton Crescent.',
+      'Look for Wilton Row, a small cobbled mews off the crescent. The Grenadier is at the end, with a red sentry box outside. Tap Directions for the last turn.'
+    ],
+    'Dinner at Hawksmoor Seven Dials': [
+      'Walk back out to Knightsbridge and east to Hyde Park Corner station, about 5 minutes.',
+      'Take the Piccadilly line, Eastbound (towards Cockfosters), 3 stops to Leicester Square.',
+      'Take Exit 4, Cranbourn Street, and walk along it to the junction at the end.',
+      'Go straight on into Long Acre, then after about 2 minutes turn left into Langley Street. Hawksmoor is a short way along.'
+    ],
+    'St Paul’s Cathedral': [
+      'Walk up St Martin’s Lane to the junction and turn left along Cranbourn Street to Leicester Square station.',
+      'Take the Piccadilly line, Eastbound (towards Cockfosters), 2 stops: Covent Garden, then get off at Holborn.',
+      'Change: follow the signs for the Central line, Eastbound (towards Epping or Hainault).',
+      'Ride 2 stops: Chancery Lane, then get off at St Paul’s.',
+      'Come up and the dome is right there. Walk round to the west front, the side with the big flight of steps, for the visitor entrance.'
+    ],
+    'Pint at The Blackfriar': [
+      'From the west steps, walk downhill along Ludgate Hill to Ludgate Circus.',
+      'Turn left down New Bridge Street towards the river.',
+      'The Blackfriar is the narrow wedge-shaped building at the bottom, opposite Blackfriars station.'
+    ],
+    'Leadenhall Market lunch': [
+      'Cross to Blackfriars station, right opposite the pub.',
+      'Take the District or Circle line, Eastbound, 3 stops: Mansion House, Cannon Street, then get off at Monument.',
+      'Exit and walk north up Gracechurch Street, about 5 minutes.',
+      'Leadenhall Market is through an arched passage on your right. Look for the ornate painted roof.'
+    ],
+    'Dinner at Tayyabs': [
+      'Walk back to Monument station, at the bottom of Gracechurch Street.',
+      'Take the District line, Eastbound (towards Upminster or Barking), 2 stops: Tower Hill, then get off at Aldgate East.',
+      'Exit to Whitechapel High Street and walk east (away from the City), past the Whitechapel Gallery. It becomes Whitechapel Road.',
+      'After about 7 minutes, turn right off the main road. Tayyabs is on Fieldgate Street, one street back; tap Directions for the last turns.'
+    ],
+    'Jack the Ripper tour': [
+      'Check your booking for the exact meeting point.',
+      'For Aldgate East: walk back west along Whitechapel Road to the station, about 10 minutes.',
+      'For Tower Hill: take the District line from Aldgate East, Westbound, 1 stop, and meet outside the station.'
+    ],
+    'Back to the hotel': [
+      'From The Ten Bells, walk west along Brushfield Street (opposite the pub, beside Spitalfields Market) to Bishopsgate, about 5 minutes.',
+      'Turn left. Liverpool Street station is just ahead on the right.',
+      'Take the Central line, Westbound (towards Ealing Broadway or West Ruislip), 5 stops: Bank, St Paul’s, Chancery Lane, Holborn, then get off at Tottenham Court Road.',
+      'Change to the Northern line, Southbound via Charing Cross, 1 stop to Leicester Square. Or walk 8 minutes south down Charing Cross Road.',
+      'At Leicester Square, take Exit 4, Cranbourn Street. Walk along it to the junction and turn right down St Martin’s Lane to the hotel.'
+    ],
+    'Regent’s Park or Primrose Hill': [
+      'Walk south down St Martin’s Lane to Trafalgar Square. Charing Cross Underground station has entrances on the square.',
+      'Take the Bakerloo line, Northbound (towards Harrow & Wealdstone, Queen’s Park or Stonebridge Park).',
+      'Ride 3 stops: Piccadilly Circus, Oxford Circus, then get off at Regent’s Park.',
+      'Come up on Marylebone Road. Cross at the lights and walk up beside Park Square into the park.',
+      'The Broad Walk, the long tree-lined path, heads north through the park towards the zoo and Primrose Hill.'
+    ],
+    'Pint at The Churchill Arms': [
+      'From Portobello Road, walk to its south end and continue along Pembridge Road to Notting Hill Gate.',
+      'Cross the main road to the south side and turn left.',
+      'Take the first right, Kensington Church Street.',
+      'The Churchill Arms is about 3 minutes down. You can’t miss it: the whole front is covered in flowers.'
+    ],
+    'Farewell dinner at J Sheekey': [
+      'Walk back up Kensington Church Street and turn left to Notting Hill Gate station.',
+      'Take the Central line, Eastbound (towards Epping or Hainault), 6 stops: Queensway, Lancaster Gate, Marble Arch, Bond Street, Oxford Circus, then get off at Tottenham Court Road.',
+      'Exit onto Charing Cross Road and walk south about 8 minutes, past Cambridge Circus, to Leicester Square station.',
+      'Just past the station, turn left into St Martin’s Court, a narrow lane between the theatres. J Sheekey is along it, 3 minutes from the hotel.'
+    ],
+    'Piccadilly line to Heathrow Terminal 5': [
+      'From the hotel, walk north up St Martin’s Lane to the junction and turn left along Cranbourn Street. The station entrance is at the far end, about 3 minutes.',
+      'Tap in and follow the signs for the Piccadilly line, Westbound, down the escalators.',
+      'Board a train that says Heathrow Terminal 5 on the front and platform board. Don’t take Uxbridge or Rayners Lane trains, and skip Terminal 4 ones.',
+      'Ride about 50 minutes. Terminal 5 is the last stop, right after Heathrow Terminals 2 & 3.',
+      'If you end up on a Terminal 4 train, get off at Hatton Cross and wait there for a Terminal 5 train.',
+      'Follow the signs up to Departures. BA bag drop is in the main hall.'
+    ]
+  };
 
   var FLIGHTS = {
     google: 'https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAyLTE5agcIARIDREVOcgcIARIDTEhSKAAaIBIKMjAyNy0wMi0yOGoHCAESA0xIUnIHCAESA0RFTigAQAFAAUgBcAGCAQsI____________AZgBAQ&curr=USD&hl=en',
@@ -1010,6 +1270,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
   // The BA flights were booked on 2026-11-22: tick them once for anyone who had the app already.
   if (!load('ldn.mig.flights', false)) { booked.flights = true; save('ldn.book', booked); save('ldn.mig.flights', true); }
   var openInfo = {};
+  var openSteps = {};
   var current = 0;
   var strip = document.getElementById('strip');
   var panel = document.getElementById('panel');
@@ -1181,6 +1442,24 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
       if (bk && !booked[bk.id] && bk.u) {
         actions.appendChild(el('a', { class: 'pin book', href: bk.u, target: '_blank', rel: 'noopener', 'aria-label': 'Book ' + bk.t }, icon(ICON.ticket), 'Book'));
       }
+      var route = ROUTES[s.title];
+      var routeBox = null;
+      if (route && route.length) {
+        var rOpen = !!openSteps[key];
+        var rb = el('button', { type: 'button', class: 'hist', 'aria-expanded': rOpen ? 'true' : 'false' },
+          icon(s.go && s.go[0] === 'tube' ? ICON.tube : ICON.walk), 'Step by step');
+        routeBox = el('div', { class: 'info route' },
+          el('span', { class: 'lbl', text: 'How to get there' }),
+          el('ol', {}, route.map(function (t) { return el('li', { text: t }); })));
+        routeBox.hidden = !rOpen;
+        rb.addEventListener('click', function () {
+          var now = routeBox.hidden;
+          routeBox.hidden = !now;
+          rb.setAttribute('aria-expanded', now ? 'true' : 'false');
+          if (now) openSteps[key] = true; else delete openSteps[key];
+        });
+        actions.appendChild(rb);
+      }
       var infoBox = null;
       if (s.info && s.info.length) {
         var isOpen = !!openInfo[key];
@@ -1199,6 +1478,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
         actions.appendChild(hb);
       }
       if (actions.children.length) cardEl.appendChild(actions);
+      if (routeBox) cardEl.appendChild(routeBox);
       if (infoBox) cardEl.appendChild(infoBox);
 
       li.appendChild(el('div', { class: 'time', text: s.time }));
