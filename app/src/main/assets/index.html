@@ -227,6 +227,13 @@ button.blink { border: 0; cursor: pointer; font-family: inherit; }
 .flform .hint { margin: 0; font-size: 13px; color: var(--muted); }
 .flform .row { display: flex; gap: 8px; }
 
+/* Hotel sheet */
+.htdl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0 0 16px; font-size: 14.5px; }
+.htdl dt { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+.htdl dd { margin: 0; }
+#htForm .row { flex-wrap: wrap; }
+#htForm .row .bigbtn { flex: 1 1 6em; text-decoration: none; }
+
 /* Day head */
 .kicker { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 .dayhead h2 { margin: 4px 0 6px; font-family: var(--f-display); font-weight: 700; font-size: 32px; line-height: 1.05; text-wrap: balance; }
@@ -651,11 +658,38 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
   </form>
 </div>
 
+<div class="scrim" id="htScrim" hidden></div>
+<div class="sheet wrap" id="htSheet" role="dialog" aria-modal="true" aria-labelledby="htTitle" hidden>
+  <div class="sheethead">
+    <h2 id="htTitle">Your hotel</h2>
+    <button class="xbtn" id="htClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <dl class="htdl">
+    <dt>Hotel</dt><dd>hub by Premier Inn London Covent Garden<br>110 St Martin&rsquo;s Lane, WC2N 4BA</dd>
+    <dt>Stay</dt><dd>Sat Feb 20 to Sun Feb 28, 2027 &middot; 8 nights</dd>
+    <dt>Check-in</dt><dd>From 11 AM (early check-in booked)</dd>
+    <dt>Check-out</dt><dd>By 12 PM on Sun Feb 28</dd>
+    <dt>Room</dt><dd>Double, 2 adults</dd>
+    <dt>Paid</dt><dd>&pound;1,219 on hub Advance, including early check-in</dd>
+    <dt>Cancel</dt><dd>Full refund until about Sat Jan 23, 2027 (28 days before arrival)</dd>
+  </dl>
+  <form class="flform" id="htForm">
+    <label>Booking reference <input id="htRef" autocomplete="off" autocapitalize="characters" placeholder="From your confirmation email"></label>
+    <p class="hint">Kept only on this phone.</p>
+    <div class="row">
+      <button class="bigbtn" type="submit">Save</button>
+      <a class="bigbtn ghost" id="htTel" href="#">Call hotel</a>
+      <a class="bigbtn ghost" id="htManage" target="_blank" rel="noopener" href="#">Website</a>
+    </div>
+  </form>
+</div>
+
 <script>
 (function () {
   'use strict';
 
   var HOTEL = 'hub by Premier Inn London Covent Garden, 110 St Martin’s Lane, London WC2N 4BA';
+  var HOTEL_TEL = '+442037288373';
   var HOTEL_URL = 'https://www.premierinn.com/gb/en/hotels/england/greater-london/london/hub-by-premier-inn-london-covent-garden.html';
 
   // kind: sight | food | pub | travel | show | rest
@@ -668,7 +702,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
         { time: '9:10 AM', kind: 'travel', title: 'Land at Heathrow', note: 'Terminal 5. Allow about an hour for passport control and bags, then follow signs for the Underground.',
           info: ['The Piccadilly line starts at Heathrow Terminal 5, so you’ll usually get a seat for your luggage.',
                  'Tap in and out with a contactless card or phone. Each person needs their own, and fares are capped each day.'] },
-        { time: '11:15 AM', kind: 'rest', title: 'Check in at the hotel', note: 'hub by Premier Inn, 110 St Martin’s Lane. Early check-in (£15, from 11 AM) gets you into the room straight away; normal check-in is 3 PM.',
+        { time: '11:15 AM', kind: 'rest', title: 'Check in at the hotel', note: 'hub by Premier Inn, 110 St Martin’s Lane. Booked with early check-in, so the room is ready from 11 AM (normal check-in is 3 PM). Hotel phone +44 203 728 8373.',
           go: ['tube', 'Piccadilly line from Terminal 5 to Leicester Square, about 55 min (about £5.90)'],
           places: [{ q: HOTEL }],
           info: ['Get off at Leicester Square rather than Covent Garden. It’s closer to the hotel and has escalators, which helps with luggage.',
@@ -912,7 +946,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
   };
   var BOOKINGS = [
     { id: 'flights', t: 'Round-trip flights', d: 'BA218 Feb 19, 5:01 PM DEN \u2192 9:10 AM LHR T5 \u00B7 BA219 Feb 28, 12:10 PM LHR \u2192 3:10 PM DEN \u00B7 1 checked bag (23 kg) each way', u: FLIGHTS.google, pre: true },
-    { id: 'hotel', t: 'hub by Premier Inn Covent Garden', d: 'Sat Feb 20\u2013Sun Feb 28, 8 nights \u00B7 Advance rate, refundable until about Jan 23 \u00B7 add early check-in (\u00A315, from 11 AM)', u: HOTEL_URL },
+    { id: 'hotel', t: 'hub by Premier Inn Covent Garden', d: 'Sat Feb 20\u2013Sun Feb 28, 8 nights \u00B7 double room \u00B7 check-in from 11 AM, check-out by 12 PM', u: HOTEL_URL },
     { id: 'rowan', t: 'Rowan Live', d: 'Wed Feb 24, 7:30 PM \u00B7 Gillian Lynne Theatre', pre: true },
     { id: 'tower', t: 'Tower of London tickets', d: 'Mon Feb 22 \u00B7 confirm 2027 winter hours', u: 'https://www.hrp.org.uk/tower-of-london/visit/tickets-and-prices/' },
     { id: 'murano', t: 'Caf\u00e9 Murano', d: 'Mon Feb 22, 6:30 PM \u00B7 call 020 7240 3654 (no longer on OpenTable)', u: 'tel:+442072403654' },
@@ -1284,6 +1318,29 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
   $('flClose').addEventListener('click', closeFlightForm);
   $('flScrim').addEventListener('click', closeFlightForm);
 
+  // Hotel booking: fixed stay details plus a booking reference typed in on the phone (kept only in this app).
+  var hotelRef = load('ldn.hotelref', '');
+  function hotelSummary() {
+    return 'Booked \u00B7 Feb 20\u201328 \u00B7 in from 11 AM, out by 12 PM' + (hotelRef ? ' \u00B7 Ref ' + hotelRef : '');
+  }
+  function openHotel() {
+    closeBookings();
+    $('htRef').value = hotelRef;
+    $('htSheet').hidden = false; $('htScrim').hidden = false;
+  }
+  function closeHotel() { $('htSheet').hidden = true; $('htScrim').hidden = true; }
+  $('htForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hotelRef = $('htRef').value.trim().toUpperCase();
+    save('ldn.hotelref', hotelRef);
+    closeHotel();
+    renderBookings();
+  });
+  $('htTel').href = 'tel:' + HOTEL_TEL;
+  $('htManage').href = HOTEL_URL;
+  $('htClose').addEventListener('click', closeHotel);
+  $('htScrim').addEventListener('click', closeHotel);
+
   // 7. Bookings checklist
   function renderBookings() {
     var ul = $('bookList');
@@ -1300,9 +1357,10 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
         show(current, false);
       });
       ul.appendChild(el('li', { class: 'bitem' + (on ? ' done' : '') }, t,
-        el('div', { class: 'bt' }, el('h4', { text: b.t }), el('p', { text: b.id === 'flights' && on && flightSummary() ? flightSummary() : b.d })),
+        el('div', { class: 'bt' }, el('h4', { text: b.t }), el('p', { text: b.id === 'flights' && on && flightSummary() ? flightSummary() : b.id === 'hotel' && on ? hotelSummary() : b.d })),
         b.u && !on ? el('a', { class: 'blink', href: b.u, target: '_blank', rel: 'noopener', 'aria-label': 'Book ' + b.t }, 'Book', icon(ICON.out))
-          : b.id === 'flights' && on ? el('button', { type: 'button', class: 'blink', style: 'border:0;cursor:pointer', onclick: openFlightForm, 'aria-label': 'Edit flight details' }, myFlights ? 'Edit' : 'Add details') : null));
+          : b.id === 'flights' && on ? el('button', { type: 'button', class: 'blink', style: 'border:0;cursor:pointer', onclick: openFlightForm, 'aria-label': 'Edit flight details' }, myFlights ? 'Edit' : 'Add details')
+          : b.id === 'hotel' && on ? el('button', { type: 'button', class: 'blink', onclick: openHotel, 'aria-label': 'Hotel booking details' }, 'Details') : null));
     });
   }
   function openBookings() {
@@ -1563,7 +1621,7 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
       { id: 'confirm', t: 'Confirmations saved in this app', d: 'Add screenshots or PDFs of the flights, hotel, Rowan Live tickets and timed entry tickets in the Saved tab, so they open with no signal.' }
     ]],
     ['Hotel', [
-      { id: 'earlyci', t: 'Add early check-in', d: '\u00A315 to check in from 11 AM on Sat Feb 20. You land at 9:10 AM, so it saves waiting until 3 PM. Add it on premierinn.com under your booking.', u: HOTEL_URL }
+      { id: 'earlyci', t: 'Early check-in', d: 'Booked with the room: check in from 11 AM on Sat Feb 20, about two hours after you land.' }
     ]],
     ['Money and phone', [
       { id: 'card', t: 'Contactless card or phone for each of you', d: 'Tap in and out on the Tube. Each person needs their own. A card with no foreign transaction fees saves about 3%.' },
@@ -1586,6 +1644,11 @@ main.in-right { animation: slideFromLeft 0.22s ease-out; }
     ]]
   ];
   var packed = load('ldn.prep', {});
+  // The hotel (with early check-in) was booked on 2026-12-18: tick both once for anyone who had the app already.
+  if (!load('ldn.mig.hotel', false)) {
+    booked.hotel = true; packed.earlyci = true;
+    save('ldn.book', booked); save('ldn.prep', packed); save('ldn.mig.hotel', true);
+  }
   var prepTotal = PREP.reduce(function (n, g) { return n + g[1].length; }, 0);
   function packedCount() { var n = 0; PREP.forEach(function (g) { g[1].forEach(function (x) { if (packed[x.id]) n++; }); }); return n; }
   function renderPrep() {
